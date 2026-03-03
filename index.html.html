@@ -378,10 +378,11 @@ body { background:var(--bg); color:var(--text); font-family:var(--font); min-hei
     <div class="login-tagline">Kuwait Electronics · Operations Hub</div>
 
     <label class="login-label">Your Name</label>
-    <input class="login-input" id="loginName" type="text" placeholder="e.g. Ahmed, Fatima, Manager...">
+    <input class="login-input" id="loginName" type="text" placeholder="Enter your full name..." oninput="clearLoginError()">
 
     <label class="login-label">Your Role</label>
-    <select class="login-input" id="loginRole" style="cursor:pointer">
+    <select class="login-input" id="loginRole" style="cursor:pointer" onchange="togglePasswordField()">
+      <option value="">— Select your role —</option>
       <option value="manager">👑 Manager (Full Access)</option>
       <option value="retail">🏪 Retail Shop Staff</option>
       <option value="online">🌐 Online Sales</option>
@@ -391,12 +392,20 @@ body { background:var(--bg); color:var(--text); font-family:var(--font); min-hei
       <option value="accounts">💰 Accounts</option>
     </select>
 
+    <div id="passwordField" style="display:none">
+      <label class="login-label" style="margin-top:4px">Manager Password</label>
+      <input class="login-input" id="loginPassword" type="password" placeholder="Enter manager password..." oninput="clearLoginError()">
+    </div>
+
+    <div id="loginError" style="display:none;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#fca5a5;">
+      ⚠️ <span id="loginErrorMsg">Please fill in all fields.</span>
+    </div>
+
     <button class="login-btn" onclick="login()">Enter Dashboard →</button>
 
     <div class="login-roles">
-      <div class="login-roles-title">Quick login as</div>
+      <div class="login-roles-title">Demo — quick login</div>
       <div class="role-chips">
-        <div class="role-chip" onclick="quickLogin('Manager','manager')">Manager</div>
         <div class="role-chip" onclick="quickLogin('Ahmed','retail')">Retail Staff</div>
         <div class="role-chip" onclick="quickLogin('Fatima','online')">Online Sales</div>
         <div class="role-chip" onclick="quickLogin('Hassan','delivery')">Driver</div>
@@ -465,11 +474,11 @@ body { background:var(--bg); color:var(--text); font-family:var(--font); min-hei
         <div class="kpi-change" style="color:var(--red);font-family:var(--mono)">Need attention</div>
       </div>
       <div class="kpi">
-        <div class="kpi-accent" style="background:#1e40af)"></div>
+        <div class="kpi-accent" style="background:#1e40af"></div>
         <div class="kpi-icon">👥</div>
         <div class="kpi-label">Staff Active</div>
-        <div class="kpi-value">18</div>
-        <div class="kpi-change" style="color:var(--muted);font-family:var(--mono)">23 total staff</div>
+        <div class="kpi-value">0</div>
+        <div class="kpi-change" style="color:var(--muted);font-family:var(--mono)">Add staff to track</div>
       </div>
     </div>
 
@@ -561,28 +570,28 @@ body { background:var(--bg); color:var(--text); font-family:var(--font); min-hei
     <div class="ads-kpi-row">
       <div class="ads-kpi">
         <div class="ads-kpi-label">Total Spend</div>
-        <div class="ads-kpi-value">142 <span style="font-size:14px;font-weight:400;color:var(--muted)">KWD</span></div>
+        <div class="ads-kpi-value">— <span style="font-size:14px;font-weight:400;color:var(--muted)">KWD</span></div>
         <div class="ads-kpi-sub">Today</div>
       </div>
       <div class="ads-kpi">
         <div class="ads-kpi-label">Reach</div>
-        <div class="ads-kpi-value">24,180</div>
-        <div class="ads-kpi-sub">↑ +18% vs avg</div>
+        <div class="ads-kpi-value">—</div>
+        <div class="ads-kpi-sub">Update daily</div>
       </div>
       <div class="ads-kpi">
         <div class="ads-kpi-label">Clicks</div>
-        <div class="ads-kpi-value">312</div>
-        <div class="ads-kpi-sub">CTR: 1.3%</div>
+        <div class="ads-kpi-value">—</div>
+        <div class="ads-kpi-sub">Update daily</div>
       </div>
       <div class="ads-kpi">
         <div class="ads-kpi-label">Conversions</div>
-        <div class="ads-kpi-value">28</div>
-        <div class="ads-kpi-sub">↑ 9% vs yesterday</div>
+        <div class="ads-kpi-value">—</div>
+        <div class="ads-kpi-sub">Update daily</div>
       </div>
-      <div class="ads-kpi" style="border-color:var(--green)">
+      <div class="ads-kpi">
         <div class="ads-kpi-label">ROAS</div>
-        <div class="ads-kpi-value" style="color:var(--green)">3.8×</div>
-        <div class="ads-kpi-sub" style="color:var(--green)">Excellent ✓</div>
+        <div class="ads-kpi-value">—</div>
+        <div class="ads-kpi-sub">Update daily</div>
       </div>
     </div>
 
@@ -596,41 +605,8 @@ body { background:var(--bg); color:var(--text); font-family:var(--font); min-hei
         <div class="th">ROAS</div>
         <div class="th">Status</div>
       </div>
-      <div class="camp-row">
-        <div><div class="camp-name">Eid Sale — Mobiles</div><div class="camp-obj">Conversions · IG+FB</div></div>
-        <div class="camp-val">68 KWD</div>
-        <div class="camp-val">11,200</div>
-        <div class="camp-val">142</div>
-        <div class="camp-val">13</div>
-        <div><div class="camp-val" style="color:var(--green)">4.2×</div><div class="roas-bar"><div class="roas-fill" style="width:84%;background:var(--green)"></div></div></div>
-        <div><span class="camp-status cs-active">ACTIVE</span></div>
-      </div>
-      <div class="camp-row">
-        <div><div class="camp-name">TV & Appliances</div><div class="camp-obj">Traffic · FB</div></div>
-        <div class="camp-val">42 KWD</div>
-        <div class="camp-val">8,400</div>
-        <div class="camp-val">98</div>
-        <div class="camp-val">9</div>
-        <div><div class="camp-val" style="color:var(--accent)">3.4×</div><div class="roas-bar"><div class="roas-fill" style="width:68%;background:var(--accent)"></div></div></div>
-        <div><span class="camp-status cs-active">ACTIVE</span></div>
-      </div>
-      <div class="camp-row">
-        <div><div class="camp-name">Accessories Retarget</div><div class="camp-obj">Retargeting · IG</div></div>
-        <div class="camp-val">32 KWD</div>
-        <div class="camp-val">4,580</div>
-        <div class="camp-val">72</div>
-        <div class="camp-val">6</div>
-        <div><div class="camp-val" style="color:var(--accent)">3.1×</div><div class="roas-bar"><div class="roas-fill" style="width:62%;background:var(--accent)"></div></div></div>
-        <div><span class="camp-status cs-active">ACTIVE</span></div>
-      </div>
-      <div class="camp-row">
-        <div><div class="camp-name">Brand Awareness Q1</div><div class="camp-obj">Awareness · FB+IG</div></div>
-        <div class="camp-val">0 KWD</div>
-        <div class="camp-val">—</div>
-        <div class="camp-val">—</div>
-        <div class="camp-val">—</div>
-        <div><div class="camp-val" style="color:var(--muted)">—</div></div>
-        <div><span class="camp-status cs-paused">PAUSED</span></div>
+      <div style="padding:40px;text-align:center;color:var(--muted);font-size:13px;">
+        No campaigns yet. Update your Meta Ads data here manually each day.
       </div>
     </div>
 
@@ -639,26 +615,8 @@ body { background:var(--bg); color:var(--text); font-family:var(--font); min-hei
         <div class="card-title">📌 Marketing Tasks</div>
         <button class="btn btn-primary" style="padding:6px 14px;font-size:12px" onclick="document.getElementById('assignModal').classList.add('show')">+ Add Task</button>
       </div>
-      <div class="task-row">
-        <div class="check-box">·</div>
-        <div><div class="task-title">Design Eid campaign banner (1080×1080)</div><div class="task-meta">Marketing · due today 5PM</div></div>
-        <div class="assignee-cell"><div class="av" style="background:#f0a500">KS</div><div class="av-name">Khalid S.</div></div>
-        <div><span class="status st-urg">Urgent</span></div>
-        <div><div class="priority-dot" style="background:var(--red)"></div></div>
-      </div>
-      <div class="task-row">
-        <div class="check-box done">✓</div>
-        <div><div class="task-title">Write Arabic ad copy for TV campaign</div><div class="task-meta">Marketing · done</div></div>
-        <div class="assignee-cell"><div class="av" style="background:#10b981">LM</div><div class="av-name">Layla M.</div></div>
-        <div><span class="status st-done">Done</span></div>
-        <div><div class="priority-dot" style="background:var(--green)"></div></div>
-      </div>
-      <div class="task-row">
-        <div class="check-box">·</div>
-        <div><div class="task-title">Weekly performance report — Meta campaigns</div><div class="task-meta">Marketing · due Thu</div></div>
-        <div class="assignee-cell"><div class="av" style="background:#10b981">LM</div><div class="av-name">Layla M.</div></div>
-        <div><span class="status st-todo">To Do</span></div>
-        <div><div class="priority-dot" style="background:var(--muted)"></div></div>
+      <div style="padding:32px;text-align:center;color:var(--muted);font-size:13px;">
+        No marketing tasks yet. Use + Add Task to assign tasks to your marketing team.
       </div>
     </div>
   </div>
@@ -768,35 +726,7 @@ function doPost(e) {
         <label class="form-label">Assign To *</label>
         <select class="form-select" id="t-assign">
           <option value="">Select staff...</option>
-          <optgroup label="🏪 Retail Shops">
-            <option>Ahmed H. — Shop 3</option>
-            <option>Yousef M. — Shop 7</option>
-            <option>Sara A. — Shop 1</option>
-            <option>Retail Staff (All)</option>
-          </optgroup>
-          <optgroup label="🌐 Online Sales">
-            <option>Fatima N.</option>
-            <option>Jana K.</option>
-            <option>Omar T.</option>
-            <option>Nour S.</option>
-          </optgroup>
-          <optgroup label="🚚 Delivery">
-            <option>Hassan B. — Driver 1</option>
-            <option>Salem K. — Driver 2</option>
-            <option>Nabil R. — Driver 3</option>
-            <option>Omar F. — Driver 4</option>
-            <option>Tarek A. — Driver 5</option>
-          </optgroup>
-          <optgroup label="🎨 Design & Content">
-            <option>Khalid S. — Designer</option>
-            <option>Mariam A. — Remote Content</option>
-          </optgroup>
-          <optgroup label="📣 Marketing">
-            <option>Layla M. — Marketing</option>
-          </optgroup>
-          <optgroup label="💰 Accounts">
-            <option>Reem A. — Accounts</option>
-          </optgroup>
+          <option disabled style="color:var(--muted)">Add your staff in the Team section</option>
         </select>
       </div>
       <div class="form-group">
@@ -856,47 +786,49 @@ function doPost(e) {
 // ══════ DATA ══════
 let currentUser = { name:'Manager', role:'manager' };
 
-const STAFF = [
-  { name:'Ahmed H.', role:'Shop 3 Lead', dept:'retail', av:'AH', color:'#3b82f6', tasks:4, total:5, online:true },
-  { name:'Yousef M.', role:'Shop 7', dept:'retail', av:'YM', color:'#06b6d4', tasks:1, total:3, online:true },
-  { name:'Sara A.', role:'Shop 1', dept:'retail', av:'SA', color:'#8b5cf6', tasks:3, total:4, online:false },
-  { name:'Fatima N.', role:'Online Sales Sr.', dept:'online', av:'FN', color:'#e05c2a', tasks:3, total:6, online:true },
-  { name:'Jana K.', role:'Online Sales', dept:'online', av:'JK', color:'#f43f5e', tasks:2, total:3, online:true },
-  { name:'Omar T.', role:'Online Sales', dept:'online', av:'OT', color:'#7c3aed', tasks:1, total:2, online:false },
-  { name:'Khalid S.', role:'Designer', dept:'design', av:'KS', color:'#f0a500', tasks:2, total:5, online:true },
-  { name:'Mariam A.', role:'Remote Content', dept:'design', av:'MA', color:'#8b5cf6', tasks:3, total:12, online:true },
-  { name:'Reem A.', role:'Accounts', dept:'accounts', av:'RA', color:'#22c97a', tasks:4, total:4, online:true },
-  { name:'Layla M.', role:'Marketing', dept:'marketing', av:'LM', color:'#10b981', tasks:2, total:4, online:true },
-  { name:'Hassan B.', role:'Driver 1', dept:'delivery', av:'D1', color:'#22c97a', tasks:4, total:5, online:true },
-  { name:'Salem K.', role:'Driver 2', dept:'delivery', av:'D2', color:'#3b82f6', tasks:2, total:4, online:true },
-  { name:'Nabil R.', role:'Driver 3', dept:'delivery', av:'D3', color:'#f0a500', tasks:3, total:4, online:true },
-];
+const STAFF = [];
 
-let tasks = [
-  { id:1, title:'Open Salmiya branch — morning checklist', dept:'retail', assign:'Ahmed H.', assignAv:'AH', assignColor:'#3b82f6', status:'done', priority:'high', notes:'Check all displays, POS, AC', due:'08:00' },
-  { id:2, title:'Upload 12 new Samsung products to website', dept:'design', assign:'Mariam A.', assignAv:'MA', assignColor:'#8b5cf6', status:'progress', priority:'urgent', notes:'Use product sheet from SAP', due:'12:00' },
-  { id:3, title:'Meta ad creative — Eid promo banner', dept:'marketing', assign:'Khalid S.', assignAv:'KS', assignColor:'#f0a500', status:'urgent', priority:'urgent', notes:'1080×1080, Arabic text, due before 5PM', due:'17:00' },
-  { id:4, title:'Process invoices for SAP — 8 orders', dept:'accounts', assign:'Reem A.', assignAv:'RA', assignColor:'#22c97a', status:'done', priority:'normal', notes:'', due:'10:00' },
-  { id:5, title:'Follow up on 6 pending online enquiries', dept:'online', assign:'Fatima N.', assignAv:'FN', assignColor:'#e05c2a', status:'progress', priority:'high', notes:'WhatsApp leads from yesterday', due:'14:00' },
-  { id:6, title:'Stock count — Hawalli branch', dept:'retail', assign:'Yousef M.', assignAv:'YM', assignColor:'#06b6d4', status:'todo', priority:'normal', notes:'Count all phones and accessories', due:'16:00' },
-  { id:7, title:'Deliver 3 orders — Jabriya area', dept:'delivery', assign:'Hassan B.', assignAv:'D1', assignColor:'#22c97a', status:'done', priority:'high', notes:'Orders #2841, #2842, #2843', due:'13:00' },
-  { id:8, title:'Weekly Meta campaign performance report', dept:'marketing', assign:'Layla M.', assignAv:'LM', assignColor:'#10b981', status:'todo', priority:'low', notes:'Send to manager by Thursday', due:'Thu' },
-];
+let tasks = [];
 
-let nextId = 9;
+let nextId = 1;
 let filterStatusVal = 'all';
 let filterDeptVal = 'all';
 let searchVal = '';
 
 // ══════ LOGIN ══════
-function login() {
-  const name = document.getElementById('loginName').value.trim() || 'User';
+const MANAGER_PASSWORD = 'amtel2026'; // Change this to your real password
+
+function showLoginError(msg) {
+  document.getElementById('loginErrorMsg').textContent = msg;
+  document.getElementById('loginError').style.display = 'block';
+}
+function clearLoginError() {
+  document.getElementById('loginError').style.display = 'none';
+}
+function togglePasswordField() {
   const role = document.getElementById('loginRole').value;
+  document.getElementById('passwordField').style.display = role === 'manager' ? 'block' : 'none';
+  clearLoginError();
+}
+
+function login() {
+  const name = document.getElementById('loginName').value.trim();
+  const role = document.getElementById('loginRole').value;
+  const password = document.getElementById('loginPassword') ? document.getElementById('loginPassword').value : '';
+
+  if (!name) { showLoginError('Please enter your name.'); return; }
+  if (!role) { showLoginError('Please select your role.'); return; }
+  if (role === 'manager' && password !== MANAGER_PASSWORD) {
+    showLoginError('Incorrect manager password. Please try again.'); return;
+  }
   doLogin(name, role);
 }
+
 function quickLogin(name, role) {
   document.getElementById('loginName').value = name;
   document.getElementById('loginRole').value = role;
+  clearLoginError();
+  document.getElementById('passwordField').style.display = 'none';
   doLogin(name, role);
 }
 function doLogin(name, role) {
